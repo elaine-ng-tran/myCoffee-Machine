@@ -1,1 +1,22 @@
+import pandas as pd 
+from sklearn.multioutput import MultiOutputClassifier
+from sklearn.ensemble import RandomForestClassifier 
+
+df = pd.read_csv('coffee_data.csv') 
+
+X = pd.get_dummies(df[['Time']]) 
+y = df[['Coffee', 'Temp', 'Milk', 'Shots']]
+
+from sklearn.model_selection import train_test_split
+
+y_encoded = pd.get_dummies(y) 
+
+X_train, X_test, y_train, y_test = train_test_split(X, y_encoded, test_size=0.2)
+
+forest = RandomForestClassifier(n_estimators=100)
+multi_target_forest = MultiOutputClassifier(forest, n_jobs=-1)
+
+multi_target_forest.fit(X_train, y_train)
+
+print("myCoffee Machine: Successfully Trained!")
 
